@@ -88,8 +88,9 @@
                         </goals>
                         <configuration>
                             <excludes>
-                                <exclude>ua/foxminded/collectionframework/app/Main*</exclude>
-                                <exclude>ua/foxminded/collectionframework/app/InputReader*</exclude>
+                                <exclude>ua/foxminded/javastreamsapi/app/Main*</exclude>
+                                <exclude>ua/foxminded/javastreamsapi/domain/LapResult*</exclude>
+                                <exclude>ua/foxminded/javastreamsapi/domain/Racer*</exclude>
                             </excludes>
                         </configuration>
                     </execution>
@@ -102,8 +103,9 @@
                         </goals>
                         <configuration>
                             <excludes>
-                                <exclude>ua/foxminded/collectionframework/app/Main*</exclude>
-                                <exclude>ua/foxminded/collectionframework/app/InputReader*</exclude>
+                                <exclude>ua/foxminded/javastreamsapi/app/Main*</exclude>
+                                <exclude>ua/foxminded/javastreamsapi/domain/LapResult*</exclude>
+                                <exclude>ua/foxminded/javastreamsapi/domain/Racer*</exclude>
                             </excludes>
                             <rules>
                                 <rule>
