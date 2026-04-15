@@ -1,6 +1,5 @@
 package ua.foxminded.javastreamsapi.provider;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ua.foxminded.javastreamsapi.domain.Racer;
 import ua.foxminded.javastreamsapi.provider.impl.LapResultValidatorImpl;
@@ -12,12 +11,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LapResultValidatorTest {
 
-    private LapResultValidator validator;
-
-    @BeforeEach
-    void setUp() {
-        validator = new LapResultValidatorImpl();
-    }
+    private final LapResultValidator validator = new LapResultValidatorImpl();
 
     @Test
     void shouldNotThrowExceptionWhenDataIsValid() {

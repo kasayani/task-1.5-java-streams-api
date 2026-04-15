@@ -1,7 +1,7 @@
 package ua.foxminded.javastreamsapi.service;
 
-import ua.foxminded.javastreamsapi.app.DataParser;
-import ua.foxminded.javastreamsapi.app.DataReader;
+import ua.foxminded.javastreamsapi.provider.DataParser;
+import ua.foxminded.javastreamsapi.provider.DataReader;
 import ua.foxminded.javastreamsapi.domain.LapResult;
 import ua.foxminded.javastreamsapi.domain.Racer;
 import ua.foxminded.javastreamsapi.provider.LapResultProvider;

@@ -35,8 +35,9 @@ public class Racer {
         if (!(o instanceof Racer racer)) {
             return false;
         }
-        return Objects.equals(abbreviation, racer.abbreviation)
-                && Objects.equals(racerName, racer.racerName) && Objects.equals(teamName, racer.teamName);
+        return Objects.equals(abbreviation, racer.abbreviation) &&
+                Objects.equals(racerName, racer.racerName) &&
+                Objects.equals(teamName, racer.teamName);
     }
 
     @Override

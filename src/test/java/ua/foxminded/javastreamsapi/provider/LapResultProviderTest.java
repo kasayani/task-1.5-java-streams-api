@@ -1,8 +1,9 @@
 package ua.foxminded.javastreamsapi.provider;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import ua.foxminded.javastreamsapi.domain.LapResult;
 import ua.foxminded.javastreamsapi.domain.Racer;
@@ -15,19 +16,18 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class LapResultProviderTest {
 
+    @Mock
     private LapResultValidator validator;
+
+    @InjectMocks
     private LapResultProviderImpl provider;
 
-    @BeforeEach
-    void setUp() {
-        validator = mock(LapResultValidator.class);
-        provider = new LapResultProviderImpl(validator);
-    }
 
     @Test
     void shouldReturnSortedLapResults() {
@@ -53,9 +53,10 @@ class LapResultProviderTest {
 
         List<LapResult> results = provider.provideLapResults(racers, startTimes, endTimes);
 
-        assertThat(results).hasSize(2);
-        assertThat(results.get(0).getRacer()).isEqualTo(ricciardo);
-        assertThat(results.get(1).getRacer()).isEqualTo(vettel);
+        assertAll(
+                () -> assertThat(results).hasSize(2),
+                () -> assertThat(results.get(0).getRacer()).isEqualTo(ricciardo),
+                () -> assertThat(results.get(1).getRacer()).isEqualTo(vettel));
     }
 
     @Test

@@ -1,4 +1,6 @@
-package ua.foxminded.javastreamsapi.app;
+package ua.foxminded.javastreamsapi.provider.impl;
+
+import ua.foxminded.javastreamsapi.provider.DataReader;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -8,8 +10,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DataReader {
+public class DataReaderImpl implements DataReader {
 
+    @Override
     public List<String> readLines(String resourcePath) throws IOException {
         InputStream inputStream = getClass()
                 .getClassLoader()

@@ -1,10 +1,10 @@
 package ua.foxminded.javastreamsapi.app;
 
+import ua.foxminded.javastreamsapi.provider.DataParser;
+import ua.foxminded.javastreamsapi.provider.DataReader;
 import ua.foxminded.javastreamsapi.provider.LapResultProvider;
 import ua.foxminded.javastreamsapi.provider.LapResultViewProvider;
-import ua.foxminded.javastreamsapi.provider.impl.LapResultProviderImpl;
-import ua.foxminded.javastreamsapi.provider.impl.LapResultValidatorImpl;
-import ua.foxminded.javastreamsapi.provider.impl.LapResultViewProviderImpl;
+import ua.foxminded.javastreamsapi.provider.impl.*;
 import ua.foxminded.javastreamsapi.service.RaceResultService;
 
 import java.io.IOException;
@@ -17,8 +17,8 @@ public class Main {
         String startLogPath = "data/start.log";
         String endLogPath = "data/end.log";
 
-        DataReader dataReader = new DataReader();
-        DataParser dataParser = new DataParser();
+        DataReader dataReader = new DataReaderImpl();
+        DataParser dataParser = new DataParserImpl();
         LapResultProvider lapResultProvider = new LapResultProviderImpl(new LapResultValidatorImpl());
         LapResultViewProvider lapResultViewProvider = new LapResultViewProviderImpl();
 

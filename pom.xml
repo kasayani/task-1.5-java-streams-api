@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.13.4</junit.version>
         <assertj.version>3.27.7</assertj.version>
-        <molito.version>5.23.0</molito.version>
+        <mockito.version>5.23.0</mockito.version>
     </properties>
 
     <dependencies>
@@ -35,14 +35,14 @@
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>${molito.version}</version>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
 
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
-            <version>${molito.version}</version>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -72,6 +72,15 @@
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.14</version>
+
+                <configuration>
+                    <excludes>
+                        <exclude>ua/foxminded/javastreamsapi/app/Main*</exclude>
+                        <exclude>ua/foxminded/javastreamsapi/domain/LapResult*</exclude>
+                        <exclude>ua/foxminded/javastreamsapi/domain/Racer*</exclude>
+                    </excludes>
+                </configuration>
+
                 <executions>
                     <execution>
                         <id>prepare-agent</id>
@@ -86,13 +95,6 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
-                        <configuration>
-                            <excludes>
-                                <exclude>ua/foxminded/javastreamsapi/app/Main*</exclude>
-                                <exclude>ua/foxminded/javastreamsapi/domain/LapResult*</exclude>
-                                <exclude>ua/foxminded/javastreamsapi/domain/Racer*</exclude>
-                            </excludes>
-                        </configuration>
                     </execution>
 
                     <execution>
@@ -102,11 +104,6 @@
                             <goal>check</goal>
                         </goals>
                         <configuration>
-                            <excludes>
-                                <exclude>ua/foxminded/javastreamsapi/app/Main*</exclude>
-                                <exclude>ua/foxminded/javastreamsapi/domain/LapResult*</exclude>
-                                <exclude>ua/foxminded/javastreamsapi/domain/Racer*</exclude>
-                            </excludes>
                             <rules>
                                 <rule>
                                     <element>BUNDLE</element>

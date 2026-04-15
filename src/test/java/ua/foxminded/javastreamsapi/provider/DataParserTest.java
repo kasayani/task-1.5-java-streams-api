@@ -1,23 +1,20 @@
-package ua.foxminded.javastreamsapi.app;
+package ua.foxminded.javastreamsapi.provider;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import ua.foxminded.javastreamsapi.domain.Racer;
+import ua.foxminded.javastreamsapi.provider.impl.DataParserImpl;
+
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 class DataParserTest {
 
-    private DataParser parser;
-
-    @BeforeEach
-    void setUp() {
-        parser = new DataParser();
-    }
+    private final DataParser parser = new DataParserImpl();
 
     @Test
     void shouldParseRacers() {
@@ -28,14 +25,16 @@ class DataParserTest {
 
         Map<String, Racer> actual = parser.parseRacers(lines);
 
-        assertThat(actual).hasSize(2);
-        assertThat(actual.get("DRR").getAbbreviation()).isEqualTo("DRR");
-        assertThat(actual.get("DRR").getRacerName()).isEqualTo("Daniel Ricciardo");
-        assertThat(actual.get("DRR").getTeamName()).isEqualTo("RED BULL RACING TAG HEUER");
+        assertAll(
+                () -> assertThat(actual).hasSize(2),
+                () -> assertThat(actual.get("DRR").getAbbreviation()).isEqualTo("DRR"),
+                () -> assertThat(actual.get("DRR").getRacerName()).isEqualTo("Daniel Ricciardo"),
+                () -> assertThat(actual.get("DRR").getTeamName()).isEqualTo("RED BULL RACING TAG HEUER"),
 
-        assertThat(actual.get("SVF").getAbbreviation()).isEqualTo("SVF");
-        assertThat(actual.get("SVF").getRacerName()).isEqualTo("Sebastian Vettel");
-        assertThat(actual.get("SVF").getTeamName()).isEqualTo("FERRARI");
+                () -> assertThat(actual.get("SVF").getAbbreviation()).isEqualTo("SVF"),
+                () -> assertThat(actual.get("SVF").getRacerName()).isEqualTo("Sebastian Vettel"),
+                () -> assertThat(actual.get("SVF").getTeamName()).isEqualTo("FERRARI"));
+
     }
 
     @Test

@@ -1,7 +1,7 @@
-package ua.foxminded.javastreamsapi.app;
+package ua.foxminded.javastreamsapi.provider;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import ua.foxminded.javastreamsapi.provider.impl.DataReaderImpl;
 
 import java.io.IOException;
 import java.util.List;
@@ -11,16 +11,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class DataReaderTest {
 
-    private DataReader dataReader;
-
-    @BeforeEach
-    void setup() {
-        dataReader = new DataReader();
-    }
+    private final DataReader dataReader = new DataReaderImpl();
 
     @Test
     void shouldReadLinesFromResourceFile() throws IOException {
-        List<String> actual = dataReader.readLines("data/test-log.txt");
+        List<String> actual = dataReader.readLines("test-log.txt");
 
         assertThat(actual).containsExactly("line1", "line2", "line3");
     }
