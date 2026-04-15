@@ -20,7 +20,7 @@ public class Main {
         DataReader dataReader = new DataReaderImpl();
         DataParser dataParser = new DataParserImpl();
         LapResultProvider lapResultProvider = new LapResultProviderImpl(new LapResultValidatorImpl());
-        LapResultViewProvider lapResultViewProvider = new LapResultViewProviderImpl();
+        LapResultViewProvider lapResultViewProvider = new LapResultViewProviderImpl(15);
 
         RaceResultService raceResultService = new RaceResultService(dataReader,
                 dataParser, lapResultProvider, lapResultViewProvider);

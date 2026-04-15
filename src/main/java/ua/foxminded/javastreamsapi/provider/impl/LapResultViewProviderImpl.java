@@ -10,7 +10,11 @@ public class LapResultViewProviderImpl implements LapResultViewProvider {
 
     private static final String SEPARATOR =
             "------------------------------------------------------------------------";
-    private static final int TOP_RACERS = 15;
+    private final int topRacers;
+
+    public LapResultViewProviderImpl(int topRacers) {
+        this.topRacers = topRacers;
+    }
 
     @Override
     public String provideView(List<LapResult> lapResults) {
@@ -24,7 +28,7 @@ public class LapResultViewProviderImpl implements LapResultViewProvider {
             String teamName = lapResult.getRacer().getTeamName();
             String laptime = formatLapTime(lapResult.getLapTime());
 
-            StringBuilder target = placeNumber <= TOP_RACERS ? top15Racers : restRacers;
+            StringBuilder target = placeNumber <= topRacers ? top15Racers : restRacers;
             String row = String.format(
                     "%-4s%-22s | %-32s | %s",
                     placeNumber + ".",

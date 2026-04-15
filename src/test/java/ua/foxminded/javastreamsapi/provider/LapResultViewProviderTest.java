@@ -22,7 +22,7 @@ class LapResultViewProviderTest {
 
     @BeforeEach
     void setUp() {
-        viewProvider = new LapResultViewProviderImpl();
+        viewProvider = new LapResultViewProviderImpl(15);
     }
 
     @Test
